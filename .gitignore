@@ -5,3 +5,4 @@ instance/
 *.db
 __pycache__/
 *.pyc
+data/raw/
