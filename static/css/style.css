@@ -59,3 +59,7 @@ nav a:hover {
 form div {
     margin-bottom: 10px;
 }
+.error {
+    color: #c62828;
+    font-size: 0.9rem;
+}
