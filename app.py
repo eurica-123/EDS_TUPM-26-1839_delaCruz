@@ -4,17 +4,21 @@ from flask import Flask, render_template, redirect, url_for, request, flash
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
+from dotenv import load_dotenv
 
 # Step 2: Import forms and models
 from forms import RegisterForm, LoginForm, ProfileForm
 from models import db, User, Student
 import os
+load_dotenv()
 
 # Step 3: Initialize Flask app
 app = Flask(__name__, instance_relative_config=True)
 
 # Step 4: Configuration
-app.config['SECRET_KEY'] = 'my-secret-key'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
+if not app.config['SECRET_KEY']:
+    raise RuntimeError("SECRET_KEY is not set. Copy .env.example to .env and set a value.")
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(app.instance_path, 'app.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['UPLOAD_FOLDER'] = os.path.join(app.static_folder, 'uploads')
