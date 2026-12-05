@@ -9,9 +9,11 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 
-# Step 2: Import forms and models
+# Step 2: Import forms, models and the research pipeline
 from forms import RegisterForm, LoginForm, ProfileForm
 from models import db, User
+from analysis.errors import PipelineError
+from analysis.pipeline import run_pipeline, load_cached_results
 
 load_dotenv()
 
@@ -45,6 +47,17 @@ login_manager.login_message = "Please sign in to view that page."
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
+
+
+@app.template_filter('fmt')
+def fmt(value, digits=2):
+    """Format a number for display; None (an undefined statistic) is shown as 'undefined'."""
+    if value is None:
+        return 'undefined'
+    try:
+        return f"{value:.{int(digits)}f}"
+    except (TypeError, ValueError):
+        return str(value)
 
 
 # Step 6: Routes
@@ -100,17 +113,35 @@ def logout():
     return render_template('signed_out.html')
 
 
-# Protected research pages
+# Protected research pages (results come from the saved pipeline output)
 @app.route('/dashboard')
 @login_required
 def dashboard():
-    return render_template('dashboard.html')
+    return render_template('dashboard.html', results=load_cached_results())
 
 
-@app.route('/analysis')
+@app.route('/analysis', endpoint='analysis')
 @login_required
-def analysis():
-    return render_template('analysis.html')
+def analysis_page():
+    return render_template('analysis.html', results=load_cached_results())
+
+
+@app.route('/run-analysis', methods=['POST'])
+@login_required
+def run_analysis():
+    """Run the full pipeline. Expected problems are shown as readable messages."""
+    try:
+        results = run_pipeline()
+        meta = results['meta']
+        flash(f"Analysis complete in {meta['elapsed_s']} s: {meta['n_windows']} recovery windows "
+              f"from {meta['n_participants']} participants.")
+    except PipelineError as exc:
+        app.logger.warning("Analysis failed: %s", exc)
+        flash(f"Analysis failed: {exc}")
+    except Exception:
+        app.logger.exception("Unexpected error while running the analysis")
+        flash("Analysis failed because of an unexpected error. Details are in the server log.")
+    return redirect(url_for('dashboard'))
 
 
 # Protected route for graphs, animations and tables saved in outputs/

@@ -1,0 +1,1037 @@
+{
+  "meta": {
+    "title": "Heart Rate Recovery After Maximal-Effort Cycling Measured by a Wrist-Worn Wearable",
+    "topic_id": "BIO-01",
+    "dataset": {
+      "title": "Wearable Device Dataset from Induced Stress and Structured Exercise Sessions",
+      "authors": "Hongn, A., Bosch, F., Prado, L., & Bonomini, P.",
+      "year": 2025,
+      "version": "1.0.1",
+      "provider": "PhysioNet",
+      "doi": "10.13026/he0v-tf17",
+      "license": "Open Data Commons Attribution License v1.0"
+    },
+    "dataset_folder": "wearable-device-dataset-from-induced-stress-and-structured-exercise-sessions-1.0.1",
+    "subset": "Anaerobic protocol, cohort V1 (folders matching ^S\\d{2}$), complete 7-tag sequence, effort 20-60 s and cooldown 180-300 s",
+    "n_participants": 16,
+    "n_windows": 48,
+    "n_cleaned_rows": 13555,
+    "hr_rows_loaded": 49744,
+    "run_at": "2026-12-06 03:03:34",
+    "elapsed_s": 4.376,
+    "stage_timings_s": {
+      "1_load": 0.6227,
+      "2_standardize": 0.0862,
+      "3_filter": 0.0004,
+      "4_clean": 0.0779,
+      "5_analyze_hrr": 0.0255,
+      "5_analyze_stats": 0.0324,
+      "6_visualize": 3.3845,
+      "8_export": 0.1113
+    },
+    "environment": {
+      "python": "3.14.8",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "os": "Windows"
+    },
+    "hrr_definition": "HRR60 = HR_peak - HR(t_peak + 60 s), in bpm. The peak is the highest HR from the effort start to 20 s after the effort end.",
+    "cleaning_rules": [
+      "Duplicate recordings (identical HR series) removed, first kept.",
+      "HR outside 30-220 bpm flagged invalid and set to missing.",
+      "Missing runs up to 5 s linearly interpolated; longer runs stay missing.",
+      "Recordings whose tag timing does not fit the protocol excluded with the reason shown.",
+      "Windows with missing HR in the peak window or too short for the look-ahead excluded."
+    ]
+  },
+  "cleaning_summary": {
+    "recordings_readable": 32,
+    "recordings_unreadable": 0,
+    "recordings_after_standardize": 32,
+    "recordings_after_filter": 16,
+    "recordings_after_clean": 16,
+    "recovery_windows_possible": 48,
+    "recovery_windows_valid": 48,
+    "hr_values_read": 49744,
+    "hr_conversion_failures": 0,
+    "tag_values_read": 269,
+    "tag_conversion_failures": 0,
+    "duplicate_recordings_removed": 0,
+    "invalid_hr_flagged": 0,
+    "short_gap_values_interpolated": 0,
+    "duplicate_rows_removed": 0,
+    "missing_hr_remaining": 0,
+    "final_rows": 13555,
+    "participants_kept": 16
+  },
+  "filter_log": [
+    {
+      "condition": "Cohort V1: folder name matches ^S\\d{2}$",
+      "stage": "3 Filter",
+      "before": 32,
+      "after": 17
+    },
+    {
+      "condition": "Complete event sequence: exactly 7 tags",
+      "stage": "3 Filter",
+      "before": 17,
+      "after": 16
+    }
+  ],
+  "exclusions": [
+    {
+      "participant": "f01",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f02",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f03",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f04",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f05",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f06",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f07",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f08",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f09",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f10",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f11",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f12",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "f13",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "S16_a",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "S16_b",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "outside cohort V1 or a split recording (name does not match pattern)"
+    },
+    {
+      "participant": "S06",
+      "bout": "",
+      "stage": "3 Filter",
+      "reason": "5 tags found, 7 expected"
+    }
+  ],
+  "stats": {
+    "descriptive": {
+      "peak_hr_bpm": {
+        "mean": 107.68854166666667,
+        "median": 109.1,
+        "std": 22.19547883706809,
+        "variance": 492.63928080673753,
+        "skewness": 0.1766235838560217,
+        "min": 64.65,
+        "max": 163.08,
+        "range": 98.43,
+        "q1": 94.8475,
+        "q3": 120.25999999999999,
+        "iqr": 25.412499999999994,
+        "lower_fence": 56.728750000000005,
+        "upper_fence": 158.37874999999997,
+        "outlier_count": 1,
+        "count": 48
+      },
+      "hrr60_bpm": {
+        "mean": 6.034583333333334,
+        "median": 4.309999999999995,
+        "std": 21.30938330510697,
+        "variance": 454.0898168439716,
+        "skewness": 0.810187598216429,
+        "min": -28.39,
+        "max": 76.1,
+        "range": 104.49,
+        "q1": -9.31499999999999,
+        "q3": 17.96750000000001,
+        "iqr": 27.2825,
+        "lower_fence": -50.23874999999999,
+        "upper_fence": 58.89125000000001,
+        "outlier_count": 1,
+        "count": 48
+      }
+    },
+    "per_bout": {
+      "1": {
+        "peak_hr_bpm": {
+          "mean": 97.383125,
+          "median": 99.075,
+          "std": 18.620455318009814,
+          "variance": 346.72135625,
+          "skewness": -0.21587206842859874,
+          "min": 64.65,
+          "max": 124.03,
+          "range": 59.379999999999995,
+          "q1": 84.985,
+          "q3": 110.675,
+          "iqr": 25.689999999999998,
+          "lower_fence": 46.45,
+          "upper_fence": 149.20999999999998,
+          "outlier_count": 0,
+          "count": 16
+        },
+        "hrr60_bpm": {
+          "mean": -1.278125000000001,
+          "median": -3.1099999999999994,
+          "std": 19.17658475632892,
+          "variance": 367.74140291666674,
+          "skewness": 0.7244301309965527,
+          "min": -27.75,
+          "max": 44.5,
+          "range": 72.25,
+          "q1": -14.615000000000006,
+          "q3": 10.107499999999998,
+          "iqr": 24.722500000000004,
+          "lower_fence": -51.69875000000002,
+          "upper_fence": 47.19125000000001,
+          "outlier_count": 0,
+          "count": 16
+        }
+      },
+      "2": {
+        "peak_hr_bpm": {
+          "mean": 105.2925,
+          "median": 108.015,
+          "std": 20.24242294456537,
+          "variance": 409.7556866666666,
+          "skewness": 0.41677614444026256,
+          "min": 74.67,
+          "max": 154.13,
+          "range": 79.46,
+          "q1": 94.36,
+          "q3": 116.6775,
+          "iqr": 22.317499999999995,
+          "lower_fence": 60.883750000000006,
+          "upper_fence": 150.15375,
+          "outlier_count": 1,
+          "count": 16
+        },
+        "hrr60_bpm": {
+          "mean": 9.469375,
+          "median": 7.364999999999995,
+          "std": 23.466912158398685,
+          "variance": 550.69596625,
+          "skewness": 1.180210118946807,
+          "min": -28.39,
+          "max": 76.1,
+          "range": 104.49,
+          "q1": -0.9450000000000038,
+          "q3": 19.39250000000001,
+          "iqr": 20.337500000000013,
+          "lower_fence": -31.451250000000023,
+          "upper_fence": 49.89875000000003,
+          "outlier_count": 1,
+          "count": 16
+        }
+      },
+      "3": {
+        "peak_hr_bpm": {
+          "mean": 120.39000000000001,
+          "median": 120.8,
+          "std": 22.262937512077485,
+          "variance": 495.6383866666668,
+          "skewness": -0.2091617844990442,
+          "min": 74.28,
+          "max": 163.08,
+          "range": 88.80000000000001,
+          "q1": 110.8375,
+          "q3": 130.4675,
+          "iqr": 19.629999999999995,
+          "lower_fence": 81.39250000000001,
+          "upper_fence": 159.9125,
+          "outlier_count": 2,
+          "count": 16
+        },
+        "hrr60_bpm": {
+          "mean": 9.912500000000003,
+          "median": 8.940000000000005,
+          "std": 20.462442180736883,
+          "variance": 418.71153999999996,
+          "skewness": 0.2924869392428254,
+          "min": -23.819999999999993,
+          "max": 48.97999999999999,
+          "range": 72.79999999999998,
+          "q1": -2.3249999999999886,
+          "q3": 20.560000000000006,
+          "iqr": 22.884999999999994,
+          "lower_fence": -36.65249999999998,
+          "upper_fence": 54.8875,
+          "outlier_count": 0,
+          "count": 16
+        }
+      }
+    },
+    "correlation": {
+      "all_windows": {
+        "n": 48,
+        "pearson_r": 0.42967274315847087,
+        "spearman_rho": 0.35887972210160657,
+        "note": ""
+      },
+      "cooldown_1": {
+        "n": 16,
+        "pearson_r": -0.07242934094534764,
+        "spearman_rho": -0.26176470588235295,
+        "note": ""
+      },
+      "cooldown_2": {
+        "n": 16,
+        "pearson_r": 0.8037344519526565,
+        "spearman_rho": 0.6264705882352941,
+        "note": ""
+      },
+      "cooldown_3": {
+        "n": 16,
+        "pearson_r": 0.34395081307936276,
+        "spearman_rho": 0.5235294117647059,
+        "note": ""
+      }
+    },
+    "comparison": {
+      "bout_a": 1,
+      "bout_b": 3,
+      "n_a": 16,
+      "n_b": 16,
+      "n_pairs": 16,
+      "mean_a": -1.278125000000001,
+      "mean_b": 9.912500000000003,
+      "mean_diff": 11.190625000000004,
+      "sd_diff": 21.30104487851867,
+      "dz": 0.5253556839028748,
+      "note": ""
+    },
+    "outliers": [
+      {
+        "variable": "peak_hr_bpm",
+        "participant": "S15",
+        "bout": 3,
+        "value": 163.08
+      },
+      {
+        "variable": "hrr60_bpm",
+        "participant": "S13",
+        "bout": 2,
+        "value": 76.1
+      }
+    ],
+    "definitions": {
+      "variance_sd": "Sample variance and standard deviation (NumPy ddof=1); variance is in bpm squared.",
+      "skewness": "Fisher-Pearson moment coefficient g1 = m3 / m2^1.5 using population moments.",
+      "outlier_rule": "Flag values below Q1 - 1.5 IQR or above Q3 + 1.5 IQR (NumPy linear percentiles).",
+      "correlation": "Pearson r (linear) with Spearman rho as a rank-based check; windows from the same participant are not independent.",
+      "comparison": "Paired difference (later cooldown minus earlier cooldown) over participants with both windows; dz = mean difference / SD of differences."
+    }
+  },
+  "interpretation": {
+    "descriptive": "Across 48 recovery windows from 16 participants, mean HRR60 was 6.0 bpm (median 4.3 bpm, sample SD 21.3 bpm). Mean peak heart rate was 107.7 bpm (median 109.1 bpm, sample SD 22.2 bpm). The mean and median are close, so both describe typical recovery similarly.",
+    "distribution": "HRR60 is right-skewed (skewness 0.81): a tail of unusually large recoveries. The range is 104.5 bpm and the interquartile range is 27.3 bpm, so the middle half of windows spans that width.",
+    "outliers": "The 1.5 x IQR rule flagged 1 of 48 HRR60 values and 1 of 48 peak-HR values. A flag is not a fault: it may be real between-participant variation, an unusually hard or easy effort, or wrist-sensor artifact. This analysis cannot tell which.",
+    "correlation": "Peak HR and HRR60 show a moderate positive linear association (Pearson r = 0.43, Spearman rho = 0.36, n = 48 windows). Windows from the same participant are not independent, and association does not show cause.",
+    "comparison": "Mean HRR60 was -1.3 bpm after cooldown 1 and 9.9 bpm after cooldown 3 (n = 16 and 16). Among 16 participants with both windows, cooldown 3 was 11.2 bpm higher on average (SD of differences 21.3 bpm). This describes the observed sample only.",
+    "hist": "Across 48 recovery windows from 16 participants, mean HRR60 was 6.0 bpm (median 4.3 bpm, sample SD 21.3 bpm). Mean peak heart rate was 107.7 bpm (median 109.1 bpm, sample SD 22.2 bpm). The mean and median are close, so both describe typical recovery similarly. HRR60 is right-skewed (skewness 0.81): a tail of unusually large recoveries. The range is 104.5 bpm and the interquartile range is 27.3 bpm, so the middle half of windows spans that width.",
+    "box": "Median HRR60 by cooldown - cooldown 1: -3.1 bpm (n = 16), cooldown 2: 7.4 bpm (n = 16), cooldown 3: 8.9 bpm (n = 16). Mean HRR60 was -1.3 bpm after cooldown 1 and 9.9 bpm after cooldown 3 (n = 16 and 16). Among 16 participants with both windows, cooldown 3 was 11.2 bpm higher on average (SD of differences 21.3 bpm). This describes the observed sample only.",
+    "scatter": "Peak HR and HRR60 show a moderate positive linear association (Pearson r = 0.43, Spearman rho = 0.36, n = 48 windows). Windows from the same participant are not independent, and association does not show cause.",
+    "anim1": "Each frame extends the mean heart-rate curve for the three cooldowns up to that second after the end of a 30 s maximal effort (frame variable: seconds since effort end, s; axes are fixed). Mean HR at the effort-end tag and 60 s later - cooldown 1: 90 to 101 bpm (n = 16); cooldown 2: 98 to 96 bpm (n = 16); cooldown 3: 114 to 109 bpm (n = 16).",
+    "anim2": "Each frame adds one participant (frame variable: cumulative participant count, not time). Dots are individual HRR60 values, one per cooldown, and diamonds are running means. The last frame matches the box plot."
+  },
+  "figures": [
+    {
+      "file": "static/hrr60_histogram.png",
+      "title": "Histogram of HRR60",
+      "question": "How is HRR60 distributed across all recovery windows?",
+      "finding": "Across 48 recovery windows from 16 participants, mean HRR60 was 6.0 bpm (median 4.3 bpm, sample SD 21.3 bpm). Mean peak heart rate was 107.7 bpm (median 109.1 bpm, sample SD 22.2 bpm). The mean and median are close, so both describe typical recovery similarly. HRR60 is right-skewed (skewness 0.81): a tail of unusually large recoveries. The range is 104.5 bpm and the interquartile range is 27.3 bpm, so the middle half of windows spans that width."
+    },
+    {
+      "file": "static/hrr60_boxplot_by_cooldown.png",
+      "title": "Boxplot of HRR60 by cooldown",
+      "question": "Does HRR60 differ between the first, second and third cooldown?",
+      "finding": "Median HRR60 by cooldown - cooldown 1: -3.1 bpm (n = 16), cooldown 2: 7.4 bpm (n = 16), cooldown 3: 8.9 bpm (n = 16). Mean HRR60 was -1.3 bpm after cooldown 1 and 9.9 bpm after cooldown 3 (n = 16 and 16). Among 16 participants with both windows, cooldown 3 was 11.2 bpm higher on average (SD of differences 21.3 bpm). This describes the observed sample only."
+    },
+    {
+      "file": "static/peak_hr_vs_hrr60_scatter.png",
+      "title": "Peak HR versus HRR60",
+      "question": "Is a higher peak heart rate associated with a larger HRR60?",
+      "finding": "Peak HR and HRR60 show a moderate positive linear association (Pearson r = 0.43, Spearman rho = 0.36, n = 48 windows). Windows from the same participant are not independent, and association does not show cause."
+    }
+  ],
+  "animations": [
+    {
+      "file": "animations/recovery_curves.html",
+      "title": "Animation 1: recovery curves",
+      "frame_variable": "Seconds since the end of the maximal effort (s), 0 to 180 s in 5 s steps",
+      "finding": "Each frame extends the mean heart-rate curve for the three cooldowns up to that second after the end of a 30 s maximal effort (frame variable: seconds since effort end, s; axes are fixed). Mean HR at the effort-end tag and 60 s later - cooldown 1: 90 to 101 bpm (n = 16); cooldown 2: 98 to 96 bpm (n = 16); cooldown 3: 114 to 109 bpm (n = 16)."
+    },
+    {
+      "file": "animations/cumulative_hrr60.html",
+      "title": "Animation 2: cumulative HRR60 reveal",
+      "frame_variable": "Cumulative participant count (cross-sectional frames, not time)",
+      "finding": "Each frame adds one participant (frame variable: cumulative participant count, not time). Dots are individual HRR60 values, one per cooldown, and diamonds are running means. The last frame matches the box plot."
+    }
+  ],
+  "preview": [
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 0.0,
+      "t_since_effort_end_s": -42.0,
+      "hr_bpm": 70.78
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 1.0,
+      "t_since_effort_end_s": -41.0,
+      "hr_bpm": 70.73
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 2.0,
+      "t_since_effort_end_s": -40.0,
+      "hr_bpm": 70.7
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 3.0,
+      "t_since_effort_end_s": -39.0,
+      "hr_bpm": 70.65
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 4.0,
+      "t_since_effort_end_s": -38.0,
+      "hr_bpm": 70.62
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 5.0,
+      "t_since_effort_end_s": -37.0,
+      "hr_bpm": 70.57
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 6.0,
+      "t_since_effort_end_s": -36.0,
+      "hr_bpm": 70.52
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 7.0,
+      "t_since_effort_end_s": -35.0,
+      "hr_bpm": 70.45
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 8.0,
+      "t_since_effort_end_s": -34.0,
+      "hr_bpm": 70.38
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 9.0,
+      "t_since_effort_end_s": -33.0,
+      "hr_bpm": 70.33
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 10.0,
+      "t_since_effort_end_s": -32.0,
+      "hr_bpm": 70.27
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 11.0,
+      "t_since_effort_end_s": -31.0,
+      "hr_bpm": 70.22
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 12.0,
+      "t_since_effort_end_s": -30.0,
+      "hr_bpm": 70.22
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 13.0,
+      "t_since_effort_end_s": -29.0,
+      "hr_bpm": 70.2
+    },
+    {
+      "participant": "S01",
+      "bout": 1,
+      "phase": "effort",
+      "t_phase_s": 14.0,
+      "t_since_effort_end_s": -28.0,
+      "hr_bpm": 70.22
+    }
+  ],
+  "hrr_rows": [
+    {
+      "participant": "S01",
+      "bout": 1,
+      "peak_hr_bpm": 70.78,
+      "t_peak_s": -42.0,
+      "hr_after_60s_bpm": 62.92,
+      "hrr60_bpm": 7.86,
+      "effort_s": 42.0,
+      "cooldown_s": 251.0
+    },
+    {
+      "participant": "S01",
+      "bout": 2,
+      "peak_hr_bpm": 111.72,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 107.7,
+      "hrr60_bpm": 4.02,
+      "effort_s": 33.0,
+      "cooldown_s": 244.0
+    },
+    {
+      "participant": "S01",
+      "bout": 3,
+      "peak_hr_bpm": 111.4,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 107.67,
+      "hrr60_bpm": 3.73,
+      "effort_s": 31.0,
+      "cooldown_s": 240.0
+    },
+    {
+      "participant": "S02",
+      "bout": 1,
+      "peak_hr_bpm": 64.65,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 74.22,
+      "hrr60_bpm": -9.57,
+      "effort_s": 30.0,
+      "cooldown_s": 241.0
+    },
+    {
+      "participant": "S02",
+      "bout": 2,
+      "peak_hr_bpm": 74.67,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 92.77,
+      "hrr60_bpm": -18.1,
+      "effort_s": 36.0,
+      "cooldown_s": 239.0
+    },
+    {
+      "participant": "S02",
+      "bout": 3,
+      "peak_hr_bpm": 74.28,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 74.62,
+      "hrr60_bpm": -0.34,
+      "effort_s": 34.0,
+      "cooldown_s": 240.0
+    },
+    {
+      "participant": "S03",
+      "bout": 1,
+      "peak_hr_bpm": 102.72,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 130.47,
+      "hrr60_bpm": -27.75,
+      "effort_s": 31.0,
+      "cooldown_s": 296.0
+    },
+    {
+      "participant": "S03",
+      "bout": 2,
+      "peak_hr_bpm": 115.97,
+      "t_peak_s": 13.0,
+      "hr_after_60s_bpm": 91.67,
+      "hrr60_bpm": 24.3,
+      "effort_s": 32.0,
+      "cooldown_s": 264.0
+    },
+    {
+      "participant": "S03",
+      "bout": 3,
+      "peak_hr_bpm": 119.72,
+      "t_peak_s": 11.0,
+      "hr_after_60s_bpm": 128.95,
+      "hrr60_bpm": -9.23,
+      "effort_s": 37.0,
+      "cooldown_s": 272.0
+    },
+    {
+      "participant": "S04",
+      "bout": 1,
+      "peak_hr_bpm": 90.25,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 71.78,
+      "hrr60_bpm": 18.47,
+      "effort_s": 35.0,
+      "cooldown_s": 256.0
+    },
+    {
+      "participant": "S04",
+      "bout": 2,
+      "peak_hr_bpm": 107.6,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 117.77,
+      "hrr60_bpm": -10.17,
+      "effort_s": 33.0,
+      "cooldown_s": 200.0
+    },
+    {
+      "participant": "S04",
+      "bout": 3,
+      "peak_hr_bpm": 138.8,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 120.87,
+      "hrr60_bpm": 17.93,
+      "effort_s": 29.0,
+      "cooldown_s": 286.0
+    },
+    {
+      "participant": "S05",
+      "bout": 1,
+      "peak_hr_bpm": 105.0,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 123.9,
+      "hrr60_bpm": -18.9,
+      "effort_s": 36.0,
+      "cooldown_s": 243.0
+    },
+    {
+      "participant": "S05",
+      "bout": 2,
+      "peak_hr_bpm": 100.77,
+      "t_peak_s": -21.0,
+      "hr_after_60s_bpm": 107.1,
+      "hrr60_bpm": -6.33,
+      "effort_s": 32.0,
+      "cooldown_s": 245.0
+    },
+    {
+      "participant": "S05",
+      "bout": 3,
+      "peak_hr_bpm": 106.85,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 130.67,
+      "hrr60_bpm": -23.82,
+      "effort_s": 30.0,
+      "cooldown_s": 242.0
+    },
+    {
+      "participant": "S07",
+      "bout": 1,
+      "peak_hr_bpm": 109.05,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 108.67,
+      "hrr60_bpm": 0.38,
+      "effort_s": 34.0,
+      "cooldown_s": 253.0
+    },
+    {
+      "participant": "S07",
+      "bout": 2,
+      "peak_hr_bpm": 118.8,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 117.95,
+      "hrr60_bpm": 0.85,
+      "effort_s": 34.0,
+      "cooldown_s": 229.0
+    },
+    {
+      "participant": "S07",
+      "bout": 3,
+      "peak_hr_bpm": 114.77,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 118.67,
+      "hrr60_bpm": -3.9,
+      "effort_s": 29.0,
+      "cooldown_s": 279.0
+    },
+    {
+      "participant": "S08",
+      "bout": 1,
+      "peak_hr_bpm": 117.73,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 131.55,
+      "hrr60_bpm": -13.82,
+      "effort_s": 34.0,
+      "cooldown_s": 251.0
+    },
+    {
+      "participant": "S08",
+      "bout": 2,
+      "peak_hr_bpm": 108.43,
+      "t_peak_s": -34.0,
+      "hr_after_60s_bpm": 90.35,
+      "hrr60_bpm": 18.08,
+      "effort_s": 34.0,
+      "cooldown_s": 246.0
+    },
+    {
+      "participant": "S08",
+      "bout": 3,
+      "peak_hr_bpm": 128.83,
+      "t_peak_s": -34.0,
+      "hr_after_60s_bpm": 116.17,
+      "hrr60_bpm": 12.66,
+      "effort_s": 34.0,
+      "cooldown_s": 247.0
+    },
+    {
+      "participant": "S09",
+      "bout": 1,
+      "peak_hr_bpm": 100.17,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 81.05,
+      "hrr60_bpm": 19.12,
+      "effort_s": 30.0,
+      "cooldown_s": 241.0
+    },
+    {
+      "participant": "S09",
+      "bout": 2,
+      "peak_hr_bpm": 96.82,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 92.22,
+      "hrr60_bpm": 4.6,
+      "effort_s": 31.0,
+      "cooldown_s": 247.0
+    },
+    {
+      "participant": "S09",
+      "bout": 3,
+      "peak_hr_bpm": 124.57,
+      "t_peak_s": -32.0,
+      "hr_after_60s_bpm": 114.27,
+      "hrr60_bpm": 10.3,
+      "effort_s": 32.0,
+      "cooldown_s": 269.0
+    },
+    {
+      "participant": "S10",
+      "bout": 1,
+      "peak_hr_bpm": 123.77,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 148.38,
+      "hrr60_bpm": -24.61,
+      "effort_s": 32.0,
+      "cooldown_s": 244.0
+    },
+    {
+      "participant": "S10",
+      "bout": 2,
+      "peak_hr_bpm": 122.05,
+      "t_peak_s": -32.0,
+      "hr_after_60s_bpm": 98.72,
+      "hrr60_bpm": 23.33,
+      "effort_s": 32.0,
+      "cooldown_s": 242.0
+    },
+    {
+      "participant": "S10",
+      "bout": 3,
+      "peak_hr_bpm": 135.38,
+      "t_peak_s": -32.0,
+      "hr_after_60s_bpm": 123.37,
+      "hrr60_bpm": 12.01,
+      "effort_s": 32.0,
+      "cooldown_s": 238.0
+    },
+    {
+      "participant": "S11",
+      "bout": 1,
+      "peak_hr_bpm": 74.57,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 91.57,
+      "hrr60_bpm": -17.0,
+      "effort_s": 32.0,
+      "cooldown_s": 265.0
+    },
+    {
+      "participant": "S11",
+      "bout": 2,
+      "peak_hr_bpm": 77.63,
+      "t_peak_s": 1.0,
+      "hr_after_60s_bpm": 70.53,
+      "hrr60_bpm": 7.1,
+      "effort_s": 33.0,
+      "cooldown_s": 260.0
+    },
+    {
+      "participant": "S11",
+      "bout": 3,
+      "peak_hr_bpm": 109.15,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 127.78,
+      "hrr60_bpm": -18.63,
+      "effort_s": 31.0,
+      "cooldown_s": 276.0
+    },
+    {
+      "participant": "S12",
+      "bout": 1,
+      "peak_hr_bpm": 97.98,
+      "t_peak_s": 5.0,
+      "hr_after_60s_bpm": 104.58,
+      "hrr60_bpm": -6.6,
+      "effort_s": 33.0,
+      "cooldown_s": 246.0
+    },
+    {
+      "participant": "S12",
+      "bout": 2,
+      "peak_hr_bpm": 111.13,
+      "t_peak_s": 12.0,
+      "hr_after_60s_bpm": 82.72,
+      "hrr60_bpm": 28.41,
+      "effort_s": 31.0,
+      "cooldown_s": 246.0
+    },
+    {
+      "participant": "S12",
+      "bout": 3,
+      "peak_hr_bpm": 125.6,
+      "t_peak_s": 18.0,
+      "hr_after_60s_bpm": 76.62,
+      "hrr60_bpm": 48.98,
+      "effort_s": 28.0,
+      "cooldown_s": 239.0
+    },
+    {
+      "participant": "S13",
+      "bout": 1,
+      "peak_hr_bpm": 115.55,
+      "t_peak_s": 9.0,
+      "hr_after_60s_bpm": 71.05,
+      "hrr60_bpm": 44.5,
+      "effort_s": 29.0,
+      "cooldown_s": 254.0
+    },
+    {
+      "participant": "S13",
+      "bout": 2,
+      "peak_hr_bpm": 154.13,
+      "t_peak_s": 7.0,
+      "hr_after_60s_bpm": 78.03,
+      "hrr60_bpm": 76.1,
+      "effort_s": 36.0,
+      "cooldown_s": 232.0
+    },
+    {
+      "participant": "S13",
+      "bout": 3,
+      "peak_hr_bpm": 152.02,
+      "t_peak_s": -29.0,
+      "hr_after_60s_bpm": 110.55,
+      "hrr60_bpm": 41.47,
+      "effort_s": 31.0,
+      "cooldown_s": 260.0
+    },
+    {
+      "participant": "S14",
+      "bout": 1,
+      "peak_hr_bpm": 124.03,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 136.5,
+      "hrr60_bpm": -12.47,
+      "effort_s": 32.0,
+      "cooldown_s": 242.0
+    },
+    {
+      "participant": "S14",
+      "bout": 2,
+      "peak_hr_bpm": 118.97,
+      "t_peak_s": -32.0,
+      "hr_after_60s_bpm": 106.72,
+      "hrr60_bpm": 12.25,
+      "effort_s": 32.0,
+      "cooldown_s": 242.0
+    },
+    {
+      "participant": "S14",
+      "bout": 3,
+      "peak_hr_bpm": 116.48,
+      "t_peak_s": 0.0,
+      "hr_after_60s_bpm": 88.03,
+      "hrr60_bpm": 28.45,
+      "effort_s": 30.0,
+      "cooldown_s": 249.0
+    },
+    {
+      "participant": "S15",
+      "bout": 1,
+      "peak_hr_bpm": 96.38,
+      "t_peak_s": -28.0,
+      "hr_after_60s_bpm": 79.53,
+      "hrr60_bpm": 16.85,
+      "effort_s": 31.0,
+      "cooldown_s": 253.0
+    },
+    {
+      "participant": "S15",
+      "bout": 2,
+      "peak_hr_bpm": 77.73,
+      "t_peak_s": 18.0,
+      "hr_after_60s_bpm": 106.12,
+      "hrr60_bpm": -28.39,
+      "effort_s": 30.0,
+      "cooldown_s": 255.0
+    },
+    {
+      "participant": "S15",
+      "bout": 3,
+      "peak_hr_bpm": 163.08,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 164.88,
+      "hrr60_bpm": -1.8,
+      "effort_s": 33.0,
+      "cooldown_s": 232.0
+    },
+    {
+      "participant": "S17",
+      "bout": 1,
+      "peak_hr_bpm": 78.28,
+      "t_peak_s": -29.0,
+      "hr_after_60s_bpm": 77.48,
+      "hrr60_bpm": 0.8,
+      "effort_s": 29.0,
+      "cooldown_s": 259.0
+    },
+    {
+      "participant": "S17",
+      "bout": 2,
+      "peak_hr_bpm": 101.28,
+      "t_peak_s": -31.0,
+      "hr_after_60s_bpm": 93.65,
+      "hrr60_bpm": 7.63,
+      "effort_s": 31.0,
+      "cooldown_s": 245.0
+    },
+    {
+      "participant": "S17",
+      "bout": 3,
+      "peak_hr_bpm": 121.88,
+      "t_peak_s": 11.0,
+      "hr_after_60s_bpm": 88.67,
+      "hrr60_bpm": 33.21,
+      "effort_s": 31.0,
+      "cooldown_s": 244.0
+    },
+    {
+      "participant": "S18",
+      "bout": 1,
+      "peak_hr_bpm": 87.22,
+      "t_peak_s": -32.0,
+      "hr_after_60s_bpm": 84.93,
+      "hrr60_bpm": 2.29,
+      "effort_s": 32.0,
+      "cooldown_s": 243.0
+    },
+    {
+      "participant": "S18",
+      "bout": 2,
+      "peak_hr_bpm": 86.98,
+      "t_peak_s": 20.0,
+      "hr_after_60s_bpm": 79.15,
+      "hrr60_bpm": 7.83,
+      "effort_s": 31.0,
+      "cooldown_s": 257.0
+    },
+    {
+      "participant": "S18",
+      "bout": 3,
+      "peak_hr_bpm": 83.43,
+      "t_peak_s": -33.0,
+      "hr_after_60s_bpm": 75.85,
+      "hrr60_bpm": 7.58,
+      "effort_s": 33.0,
+      "cooldown_s": 263.0
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · BIO-01{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pipeline.css') }}">{% endblock %}
+{% block content %}
+<h2>Research Dashboard</h2>
+
+<form method="post" action="{{ url_for('run_analysis') }}" class="run-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn" type="submit">{{ 'Refresh results' if results else 'Run analysis' }}</button>
+  <span class="note">Reruns the full pipeline on the approved dataset and regenerates every table, graph and animation.</span>
+</form>
+
+{% if not results %}
+<section class="card">
+  <p class="pending">No results yet. Click <strong>Run analysis</strong> to load the data, apply the filter, clean it and generate the statistics, graphs and animations.</p>
+</section>
+{% else %}
+{% set m = results.meta %}
+{% set d = results.stats.descriptive %}
+
+<section class="meta-grid">
+  <div class="card"><p class="label">Project</p><p class="value">{{ m.title }}</p></div>
+  <div class="card"><p class="label">Topic ID</p><p class="value">{{ m.topic_id }}</p></div>
+  <div class="card"><p class="label">Dataset source</p><p class="value">{{ m.dataset.provider }}, DOI {{ m.dataset.doi }}</p></div>
+  <div class="card"><p class="label">Selected subset</p><p class="value">{{ m.subset }}</p></div>
+  <div class="card"><p class="label">Observations analyzed</p><p class="value">{{ m.n_windows }} recovery windows from {{ m.n_participants }} participants ({{ m.n_cleaned_rows }} cleaned HR samples)</p></div>
+  <div class="card"><p class="label">Last run</p><p class="value">{{ m.run_at }} · {{ m.elapsed_s }} s</p></div>
+</section>
+
+<section class="card">
+  <h3>Definition</h3>
+  <p>{{ m.hrr_definition }} Time unit: seconds; heart rate unit: beats per minute (bpm). Groups: cooldown 1, 2 and 3 after three 30 s maximal-effort cycling bouts.</p>
+</section>
+
+<section class="card">
+  <h3>Descriptive statistics</h3>
+  <div class="table-wrap">
+  <table class="data">
+    <tr><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>SD</th><th>Variance (bpm²)</th><th>Skewness</th><th>Range</th><th>IQR</th><th>Outliers (1.5 IQR)</th></tr>
+    {% for key, label in [('peak_hr_bpm', 'Peak HR (bpm)'), ('hrr60_bpm', 'HRR60 (bpm)')] %}
+    {% set s = d[key] %}
+    <tr><td>{{ label }}</td><td>{{ s.count }}</td><td>{{ s.mean|fmt }}</td><td>{{ s.median|fmt }}</td><td>{{ s.std|fmt }}</td><td>{{ s.variance|fmt }}</td><td>{{ s.skewness|fmt }}</td><td>{{ s.range|fmt }}</td><td>{{ s.iqr|fmt }}</td><td>{{ s.outlier_count }}</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+  <p class="finding">{{ results.interpretation.descriptive }}</p>
+  <p class="finding">{{ results.interpretation.distribution }}</p>
+  <p class="finding">{{ results.interpretation.outliers }}</p>
+  <p class="note">{{ results.stats.definitions.variance_sd }} {{ results.stats.definitions.skewness }} {{ results.stats.definitions.outlier_rule }}</p>
+</section>
+
+<section class="card">
+  <h3>Comparison groups (HRR60 by cooldown)</h3>
+  <div class="table-wrap">
+  <table class="data">
+    <tr><th>Group</th><th>n</th><th>Mean HRR60</th><th>Median HRR60</th><th>SD</th><th>Mean peak HR</th></tr>
+    {% for b, g in results.stats.per_bout.items() %}
+    <tr><td>Cooldown {{ b }}</td><td>{{ g.hrr60_bpm.count }}</td><td>{{ g.hrr60_bpm.mean|fmt }}</td><td>{{ g.hrr60_bpm.median|fmt }}</td><td>{{ g.hrr60_bpm.std|fmt }}</td><td>{{ g.peak_hr_bpm.mean|fmt }}</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+  {% set c = results.stats.comparison %}
+  <p class="finding">{{ results.interpretation.comparison }}</p>
+  <p class="note">Paired difference, cooldown {{ c.bout_b }} minus cooldown {{ c.bout_a }}: mean {{ c.mean_diff|fmt }} bpm, SD of differences {{ c.sd_diff|fmt }} bpm, d<sub>z</sub> {{ c.dz|fmt }}, n pairs {{ c.n_pairs }}.</p>
+</section>
+
+<section class="card">
+  <h3>Correlation</h3>
+  <div class="table-wrap">
+  <table class="data">
+    <tr><th>Subset</th><th>n</th><th>Pearson r</th><th>Spearman rho</th><th>Note</th></tr>
+    {% for name, c in results.stats.correlation.items() %}
+    <tr><td>{{ name.replace('_', ' ') }}</td><td>{{ c.n }}</td><td>{{ c.pearson_r|fmt }}</td><td>{{ c.spearman_rho|fmt }}</td><td>{{ c.note }}</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+  <p class="finding">{{ results.interpretation.correlation }}</p>
+  <p class="note">{{ results.stats.definitions.correlation }}</p>
+</section>
+
+<h3>Static graphs</h3>
+{% for fig in results.figures %}
+<section class="figure-block">
+  <p class="question">Figure {{ loop.index }}. {{ fig.question }}</p>
+  <img src="{{ url_for('outputs', filename=fig.file) }}" alt="{{ fig.title }}">
+  <p class="finding">{{ fig.finding }}</p>
+</section>
+{% endfor %}
+
+<h3>Data animations</h3>
+{% for a in results.animations %}
+<section class="figure-block">
+  <p class="question">{{ a.title }}</p>
+  <p class="note"><strong>Frame variable:</strong> {{ a.frame_variable }}. Use Play and Pause below the plot, or drag the slider.</p>
+  <iframe class="anim-frame" src="{{ url_for('outputs', filename=a.file) }}" title="{{ a.title }}" loading="lazy"></iframe>
+  <p class="finding">{{ a.finding }}</p>
+  <p class="note"><a href="{{ url_for('outputs', filename=a.file) }}" target="_blank" rel="noopener">Open in a new tab</a></p>
+</section>
+{% endfor %}
+
+<section class="card">
+  <h3>Processing time</h3>
+  <p>Total {{ m.elapsed_s }} s for {{ m.hr_rows_loaded }} heart-rate samples read ({{ m.environment.os }}, Python {{ m.environment.python }}, NumPy {{ m.environment.numpy }}, pandas {{ m.environment.pandas }}). Stage timings in seconds:
+  {% for k, v in m.stage_timings_s.items() %}{{ k }} = {{ v }}{{ '; ' if not loop.last }}{% endfor %}.</p>
+  <p class="note">Interpretations describe the observed sample only. They are not medical advice, a diagnosis or evidence of cause.</p>
+</section>
+{% endif %}
+{% endblock %}

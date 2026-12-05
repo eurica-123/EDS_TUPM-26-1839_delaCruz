@@ -1,0 +1,17 @@
+/* dashboard and analysis pages */
+.run-form { margin: 12px 0 18px; }
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+.meta-grid .card { margin: 0; }
+.meta-grid .label { font-size: 0.85rem; color: #555; margin: 0; }
+.meta-grid .value { font-size: 1.15rem; font-weight: 600; margin: 2px 0 0; }
+.table-wrap { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; background: #fff; font-size: 0.93rem; }
+table.data th, table.data td { border: 1px solid #cfd8dc; padding: 6px 9px; text-align: right; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data th { background: #e3f2fd; }
+.figure-block { background: #fff; border-radius: 12px; padding: 16px; margin: 16px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.figure-block img { max-width: 100%; height: auto; display: block; margin: 8px auto; }
+.figure-block .question { font-weight: 600; margin: 0 0 6px; }
+.anim-frame { width: 100%; height: 620px; border: 1px solid #cfd8dc; border-radius: 8px; background: #fff; }
+.note { font-size: 0.9rem; color: #555; }
+.definition-list li { margin-bottom: 4px; }

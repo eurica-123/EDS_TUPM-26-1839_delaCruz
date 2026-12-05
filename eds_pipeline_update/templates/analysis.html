@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Analysis · BIO-01{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pipeline.css') }}">{% endblock %}
+{% block content %}
+<h2>Dataset and Analysis</h2>
+
+<form method="post" action="{{ url_for('run_analysis') }}" class="run-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn" type="submit">{{ 'Refresh results' if results else 'Run analysis' }}</button>
+</form>
+
+{% if not results %}
+<section class="card"><p class="pending">No results yet. Click <strong>Run analysis</strong> first.</p></section>
+{% else %}
+{% set m = results.meta %}
+{% set cs = results.cleaning_summary %}
+
+<section class="card">
+  <h3>Approved unique filter</h3>
+  <p>{{ m.subset }}.</p>
+  <div class="table-wrap">
+  <table class="data">
+    <tr><th>Condition (applied in Stage 3, Filter)</th><th>Recordings before</th><th>Recordings after</th></tr>
+    {% for f in results.filter_log %}<tr><td>{{ f.condition }}</td><td>{{ f.before }}</td><td>{{ f.after }}</td></tr>{% endfor %}
+  </table>
+  </div>
+  <p class="note">Stage 4 (Clean) additionally excludes recordings whose tag timing does not match the protocol. Dataset folder: {{ m.dataset_folder }}.</p>
+</section>
+
+<section class="card">
+  <h3>Cleaning summary</h3>
+  <div class="table-wrap">
+  <table class="data">
+    <tr><th>Measure</th><th>Count</th></tr>
+    <tr><td>Readable recordings loaded</td><td>{{ cs.recordings_readable }}</td></tr>
+    <tr><td>Unreadable recordings (missing or bad files)</td><td>{{ cs.recordings_unreadable }}</td></tr>
+    <tr><td>HR values read / conversion failures</td><td>{{ cs.hr_values_read }} / {{ cs.hr_conversion_failures }}</td></tr>
+    <tr><td>Tag values read / conversion failures</td><td>{{ cs.tag_values_read }} / {{ cs.tag_conversion_failures }}</td></tr>
+    <tr><td>Recordings after filter</td><td>{{ cs.recordings_after_filter }}</td></tr>
+    <tr><td>Duplicate recordings removed</td><td>{{ cs.duplicate_recordings_removed }}</td></tr>
+    <tr><td>Invalid HR values flagged (set to missing)</td><td>{{ cs.invalid_hr_flagged }}</td></tr>
+    <tr><td>Short-gap values interpolated</td><td>{{ cs.short_gap_values_interpolated }}</td></tr>
+    <tr><td>Missing HR values remaining</td><td>{{ cs.missing_hr_remaining }}</td></tr>
+    <tr><td>Duplicate rows removed</td><td>{{ cs.duplicate_rows_removed }}</td></tr>
+    <tr><td>Recordings kept after cleaning</td><td>{{ cs.recordings_after_clean }}</td></tr>
+    <tr><td>Recovery windows possible / valid</td><td>{{ cs.recovery_windows_possible }} / {{ cs.recovery_windows_valid }}</td></tr>
+    <tr><td>Final cleaned rows</td><td>{{ cs.final_rows }}</td></tr>
+  </table>
+  </div>
+  <ul class="definition-list">{% for rule in m.cleaning_rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+</section>
+
+<section class="card">
+  <h3>Exclusions and reasons</h3>
+  {% if results.exclusions %}
+  <div class="table-wrap">
+  <table class="data">
+    <tr><th>Participant</th><th>Cooldown</th><th>Stage</th><th>Reason</th></tr>
+    {% for e in results.exclusions %}<tr><td>{{ e.participant }}</td><td>{{ e.bout }}</td><td>{{ e.stage }}</td><td style="text-align:left">{{ e.reason }}</td></tr>{% endfor %}
+  </table>
+  </div>
+  {% else %}<p>No exclusions.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h3>Cleaned-data preview (first 15 rows)</h3>
+  <div class="table-wrap">
+  <table class="data">
+    <tr><th>Participant</th><th>Cooldown no.</th><th>Phase</th><th>Seconds in phase</th><th>Seconds since effort end</th><th>HR (bpm)</th></tr>
+    {% for r in results.preview %}<tr><td>{{ r.participant }}</td><td>{{ r.bout }}</td><td>{{ r.phase }}</td><td>{{ r.t_phase_s|fmt(0) }}</td><td>{{ r.t_since_effort_end_s|fmt(0) }}</td><td>{{ r.hr_bpm|fmt(1) }}</td></tr>{% endfor %}
+  </table>
+  </div>
+</section>
+
+<section class="card">
+  <h3>HRR60 per recovery window</h3>
+  <div class="table-wrap">
+  <table class="data">
+    <tr><th>Participant</th><th>Cooldown</th><th>Peak HR (bpm)</th><th>Peak time (s after effort end)</th><th>HR 60 s later (bpm)</th><th>HRR60 (bpm)</th></tr>
+    {% for r in results.hrr_rows %}<tr><td>{{ r.participant }}</td><td>{{ r.bout }}</td><td>{{ r.peak_hr_bpm|fmt(1) }}</td><td>{{ r.t_peak_s|fmt(0) }}</td><td>{{ r.hr_after_60s_bpm|fmt(1) }}</td><td>{{ r.hrr60_bpm|fmt(1) }}</td></tr>{% endfor %}
+  </table>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Outlier assessment</h3>
+  <p class="finding">{{ results.interpretation.outliers }}</p>
+  <p class="note">{{ results.stats.definitions.outlier_rule }}</p>
+  {% if results.stats.outliers %}
+  <ul>{% for o in results.stats.outliers %}<li>{{ o.variable }}: {{ o.participant }}, cooldown {{ o.bout }}, value {{ o.value|fmt }}</li>{% endfor %}</ul>
+  {% else %}<p>No values were flagged.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h3>Download saved tables (login required)</h3>
+  <ul>
+    {% for f in ['hrr_results.csv', 'descriptive_stats.csv', 'group_comparison.csv', 'cleaning_summary.csv', 'filter_log.csv', 'exclusions.csv', 'outliers.csv'] %}
+    <li><a href="{{ url_for('outputs', filename='tables/' + f) }}">{{ f }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

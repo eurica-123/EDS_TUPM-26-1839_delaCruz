@@ -1,0 +1,17 @@
+participant,bout,stage,reason
+f01,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f02,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f03,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f04,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f05,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f06,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f07,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f08,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f09,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f10,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f11,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f12,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+f13,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+S16_a,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+S16_b,,3 Filter,outside cohort V1 or a split recording (name does not match pattern)
+S06,,3 Filter,"5 tags found, 7 expected"
