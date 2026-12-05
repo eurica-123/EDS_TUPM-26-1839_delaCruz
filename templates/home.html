@@ -1,6 +1,38 @@
 {% extends 'base.html' %}
-<!-- Add Welcome Message in Home Page -->
+{% block title %}Home · BIO-01{% endblock %}
 {% block content %}
-<h2>Welcome, student!</h2>
-<p>This app was built using Flask and Jinja2 templates.</p>
+<section class="hero">
+  <h2>Heart Rate Recovery After Maximal-Effort Cycling</h2>
+  <p><strong>Topic ID:</strong> BIO-01 &mdash; Biomedical and Wearable Systems (Heart Rate Recovery)</p>
+  <p>
+    {% if current_user.is_authenticated %}
+      <a class="btn" href="{{ url_for('dashboard') }}">Open the research dashboard</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('register') }}">Create an account</a>
+      <a class="btn secondary" href="{{ url_for('login') }}">Sign in</a>
+    {% endif %}
+  </p>
+</section>
+
+<section class="card-grid">
+  <div class="card">
+    <h3>Engineering problem</h3>
+    <p>Heart rate recovery (HRR) describes how quickly heart rate falls after exertion. Wrist-worn wearables record heart rate continuously, but the signal needs careful processing before recovery can be measured and compared.</p>
+  </div>
+  <div class="card">
+    <h3>Application purpose</h3>
+    <p>This application loads wearable recordings, applies a documented filter, cleans the data, computes statistics, and shows graphs and animations of recovery after maximal-effort cycling bouts.</p>
+  </div>
+  <div class="card">
+    <h3>Working definition</h3>
+    <p class="equation">HRR<sub>60</sub> = HR<sub>peak</sub> &minus; HR(t<sub>peak</sub> + 60 s)</p>
+    <p>Heart rate in beats per minute (bpm). Definition to be finalized with the approved dataset subset.</p>
+  </div>
+  <div class="card">
+    <h3>Data source</h3>
+    <p>Hongn et al. (2025), <em>Wearable Device Dataset from Induced Stress and Structured Exercise Sessions</em>, PhysioNet, DOI 10.13026/he0v-tf17. See the About page for details.</p>
+  </div>
+</section>
+
+<p class="pending">Results describe the observed sample only. They are not medical advice or a diagnosis.</p>
 {% endblock %}

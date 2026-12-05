@@ -1,5 +1,25 @@
 {% extends 'base.html' %}
+{% block title %}Analysis · BIO-01{% endblock %}
 {% block content %}
 <h2>Dataset and Analysis</h2>
-<p>The cleaned-data preview, filter and cleaning summary will appear here.</p>
+
+<section class="card">
+  <h3>Approved unique filter</h3>
+  <p class="pending">To be completed after instructor approval.</p>
+</section>
+
+<section class="card">
+  <h3>Cleaning summary</h3>
+  <p class="pending">Starting rows, conversion failures, filtered rows, missing values, duplicates and final row count.</p>
+</section>
+
+<section class="card">
+  <h3>Cleaned-data preview</h3>
+  <p class="pending">First rows of the cleaned data will appear here.</p>
+</section>
+
+<section class="card">
+  <h3>Comparison groups</h3>
+  <p class="pending">Group labels, sizes and statistics.</p>
+</section>
 {% endblock %}

@@ -1,7 +1,47 @@
-<!-- templates/about.html -->
 {% extends 'base.html' %}
-{% block title %}About{% endblock %}
+{% block title %}Methodology · BIO-01{% endblock %}
 {% block content %}
-<h2>About This App</h2>
-<p>This Flask app demonstrates user login, database integration, and template rendering.</p>
+<h2>About and Methodology</h2>
+
+<section class="card">
+  <h3>Dataset source</h3>
+  <p>Hongn, A., Bosch, F., Prado, L., &amp; Bonomini, P. (2025). <em>Wearable Device Dataset from Induced Stress and Structured Exercise Sessions</em> (version 1.0.1). PhysioNet. <a href="https://doi.org/10.13026/he0v-tf17">https://doi.org/10.13026/he0v-tf17</a></p>
+  <p>Licence: Open Data Commons Attribution License v1.0. Signals were recorded with an Empatica E4 wristband during stationary-bike protocols.</p>
+  <p class="pending">Selected subset and unique filter: to be completed after instructor approval.</p>
+</section>
+
+<section class="card">
+  <h3>Processing pipeline</h3>
+  <ol>
+    <li><strong>Load</strong>: read the approved files and check that required columns exist.</li>
+    <li><strong>Standardize</strong>: convert numeric and time fields and record conversion failures.</li>
+    <li><strong>Filter</strong>: apply the approved unique filter and show the retained subset.</li>
+    <li><strong>Clean</strong>: handle missing values with a justified rule, remove genuine duplicates and flag invalid values.</li>
+    <li><strong>Analyze</strong>: compute descriptive statistics, skewness, outlier flags, correlation and group comparison with NumPy.</li>
+    <li><strong>Visualize</strong>: generate three static graphs and two animations from the same analysis data.</li>
+    <li><strong>Present</strong>: render results in protected Flask pages.</li>
+    <li><strong>Export</strong>: save cleaned data, tables, graphs and animations.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h3>Application features</h3>
+  <p>Registration with validated forms and hashed passwords, sign-in, protected dashboard and analysis pages, protected research output files, and sign-out with session end. Extended from Laboratory Activity 10.</p>
+</section>
+
+<section class="card">
+  <h3>Limitations</h3>
+  <ul>
+    <li>Heart rate comes from a wrist sensor and can be affected by motion artifacts. Heart rate may be a derived estimate.</li>
+    <li>Cooldown periods involve pedaling without resistance, so recovery is active recovery, not passive rest.</li>
+    <li>Participants are healthy volunteers aged 18 to 30, so results do not generalize to patients.</li>
+    <li>Statistical outliers are not automatically faults or sensor failures.</li>
+    <li>Findings describe associations in the observed sample, not causation, and make no diagnostic claims.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h3>Relationship to the research paper</h3>
+  <p>The paper reports the same dataset subset, definitions, statistics and figures shown in this application.</p>
+</section>
 {% endblock %}

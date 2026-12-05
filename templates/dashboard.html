@@ -1,5 +1,26 @@
 {% extends 'base.html' %}
+{% block title %}Dashboard · BIO-01{% endblock %}
 {% block content %}
 <h2>Research Dashboard</h2>
-<p>Results will appear here once the analysis pipeline is built.</p>
+<p class="pending">The analysis has not been run yet. Results will appear below once the pipeline is connected.</p>
+
+<section class="card">
+  <h3>Dataset summary</h3>
+  <p class="pending">Source, selected subset and number of observations analyzed.</p>
+</section>
+
+<section class="card">
+  <h3>Statistical results</h3>
+  <p class="pending">Count, mean, median, standard deviation, variance, skewness, IQR, outlier counts and correlation.</p>
+</section>
+
+<section class="card">
+  <h3>Static graphs</h3>
+  <p class="pending">Three graphs will be shown here, each with its finding.</p>
+</section>
+
+<section class="card">
+  <h3>Animations</h3>
+  <p class="pending">Two playable animations will be shown here, with frame variable and units.</p>
+</section>
 {% endblock %}
