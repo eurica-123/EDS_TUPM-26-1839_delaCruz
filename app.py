@@ -69,7 +69,7 @@ def register():
             flash("Email already registered.")
             return redirect(url_for('register'))
         hashed_pw = generate_password_hash(form.password.data)
-        user = User(email=form.email.data, password=hashed_pw, role=form.role.data)
+        user = User(email=form.email.data, password=hashed_pw)
         db.session.add(user)
         db.session.commit()
         flash("Registration successful!")
